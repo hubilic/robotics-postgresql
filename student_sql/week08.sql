@@ -49,6 +49,19 @@ order by rc.id
 
 -- IC8.5 -- The first fourteen days of operator activity
 -- Your SQL:
+select 
+	o.id,
+	o.name,
+	m.id,
+	m.started_at
+from operators o
+left join missions m
+on m.operator_id = o.id 
+and m.started_at >= o.registered_at 
+and m.started_at < o.registered_at + interval '14 days'
+and m.started_at < timestamp '2026-10-01'
+where o.registered_at  < timestamp '2026-10-01'
+order by o.id, m.started_at nulls last, m.id;
 
 
 -- IC8.6 -- Fleet availability changes with unknown counts
