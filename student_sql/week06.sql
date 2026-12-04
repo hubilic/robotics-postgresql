@@ -254,8 +254,41 @@ order by rm.id;
 
 -- HW6.7 -- Operators with a high abort share
 -- Your SQL:
-
-
+select 
+	o.id,
+	(
+		select count(*)
+		from missions m
+		where m.operator_id = o.id
+		and m.status = 'completed'
+		and m.started_at < timestamp '2026-10-01'
+	) as completed_mission_count,
+	(
+		select MIN(m.cost)
+		from missions m 
+		where m.operator_id = o.id
+		and m.status = 'completed'
+		and m.started_at < timestamp '2026-10-01'
+	) as minimum_completed_cost,
+	
+	(	select MAX(m.cost)
+		from missions m 
+		where m.operator_id = o.id
+		and m.status = 'completed'
+		and m.started_at < timestamp '2026-10-01'
+	) as maximum_completed_cost,
+	
+	(
+		select MAX(m.cost) - min(m.cost)
+		from missions m 
+		where m.operator_id = o.id
+		and m.status = 'completed'
+		and m.started_at < timestamp '2026-10-01'
+	) as cost_range
+	from operators o
+	order by cost_range desc nulls last, o.id;
+	
+	
 -- HW6.8 -- Completed-mission cost ranges
 -- Your SQL:
 
