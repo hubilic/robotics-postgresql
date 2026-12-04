@@ -234,6 +234,22 @@ order by o.id, m.id;
 
 -- HW6.6 -- Robot models without a completed deployment
 -- Your SQL:
+select 
+	rm.id,
+	rm.name,
+	rm.unit_cost
+from robot_models rm
+where not exists (
+	select 1 
+	from mission_robots mr where mr.robot_model_id = rm.id 
+		and exists (
+		select 1
+		from missions m where m.id = mr.mission_id
+		and m.status = 'completed'
+		and m.started_at < timestamp '2026-10-01'
+	)
+)
+order by rm.id;
 
 
 -- HW6.7 -- Operators with a high abort share
